@@ -15,6 +15,6 @@ describe("job stats", () => {
   it("hides completed follow-ups and flags overdue ones", () => {
     const ev = getEvents([mk({ followUpDate: "2000-01-01" }), mk({ followUpDate: "2000-01-01", followUpDone: true })]);
     expect(ev).toHaveLength(1);
-    expect(ev[0].overdue).toBe(true);
+    expect(ev[0]?.overdue).toBe(true);
   });
 });
