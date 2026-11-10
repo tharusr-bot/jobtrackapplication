@@ -37,7 +37,7 @@ export function ApplicationForm({
   editing?: Application | null;
 }) {
   const [form, setForm] = useState<FormState>(blank);
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
 
   useEffect(() => {
     if (!open) return;
@@ -52,7 +52,7 @@ export function ApplicationForm({
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    const err: Record<string, string> = {};
+    const err: Partial<Record<keyof FormState, string>> = {};
     if (!form.company.trim()) err.company = "Please enter the company name.";
     if (!form.title.trim()) err.title = "Please enter the job title.";
     if (!form.applicationDate) err.applicationDate = "Please choose the application date.";
