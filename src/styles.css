@@ -81,6 +81,9 @@
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
 }
 
+.google-auth-button { background: #ffffff; border-color: #747775; color: #1f1f1f; }
+.dark .google-auth-button { background: #131314; border-color: #8e918f; color: #e3e3e3; }
+
 :root {
   --radius: 0.75rem;
   --background: oklch(0.975 0.004 250);
