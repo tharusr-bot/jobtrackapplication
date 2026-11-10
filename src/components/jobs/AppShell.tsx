@@ -50,7 +50,7 @@ function AppSidebar({ onAdd }: { onAdd: () => void }) {
               </SidebarMenuButton>
             </SidebarMenuItem>
             {NAV.map((n) => {
-              const active = n.to === "/" ? path === "/" : path.startsWith(n.to);
+              const active = path.startsWith(n.to);
               return (
                 <SidebarMenuItem key={n.to}>
                   <SidebarMenuButton asChild isActive={active} tooltip={n.label}>
