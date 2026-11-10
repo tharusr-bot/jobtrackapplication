@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+- Job application data lives in browser localStorage via `src/lib/jobs.ts` (useSyncExternalStore store); no backend or login — the user asked for a single-user local prototype.
