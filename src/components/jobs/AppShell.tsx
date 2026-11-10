@@ -4,6 +4,7 @@ import { LayoutDashboard, Briefcase, BellRing, CalendarDays, BarChart3, Plus, Co
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { accountOptions } from "@/lib/jobs";
+import { flushSync } from 'react-dom';
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarInset, SidebarMenu,
   SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, useSidebar,
@@ -77,7 +78,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   const client = useQueryClient();
   const { data } = useSuspenseQuery(accountOptions);
+  const [signingOut, setSigningOut] = useState(false);
   async function signOut() {
+    flushSync(() => setSigningOut(true));
     await client.cancelQueries();
     client.clear();
     await supabase.auth.signOut();
@@ -90,6 +93,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     setOpen(true);
   }, []);
 
+  if (signingOut) return <div className="min-h-svh bg-background" />;
   return (
     <FormCtx.Provider value={{ openForm }}>
       <SidebarProvider>
