@@ -8,7 +8,7 @@ import { EVENT_STYLES } from "@/components/jobs/StatusBadge";
 import { EVENT_LABEL, getAllEvents, useApplications, type EventType } from "@/lib/jobs";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/calendar")({
+export const Route = createFileRoute("/_authenticated/calendar")({
   head: () => ({
     meta: [
       { title: "Calendar – JobTrack" },

@@ -1,0 +1,6 @@
+- [x] Add private login, signup, and password recovery.
+- [x] Add personal profile editing and private cloud application storage.
+- [x] Preserve browser applications with an explicit import action.
+- [x] Verify login, profile saving, application saving, password reset, and sign-out.
+- [x] Verify one account cannot read or change another account's applications, document links, or interview notes.
+- [ ] Verify email delivery and social sign-in with the user's real account (requires the user to complete confirmation and provider sign-in).

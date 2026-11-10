@@ -4,7 +4,7 @@ import { Panel } from "@/components/jobs/Panel";
 import { EventsList } from "@/components/jobs/EventsList";
 import { getEvents, useApplications } from "@/lib/jobs";
 
-export const Route = createFileRoute("/events")({
+export const Route = createFileRoute("/_authenticated/events")({
   head: () => ({
     meta: [
       { title: "Upcoming Events – JobTrack" },

@@ -1,7 +1,8 @@
+import { useJobStore } from "@/lib/use-job-store";
 import { Link } from "@tanstack/react-router";
 import { Check, CalendarClock } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { fmtDate, jobStore, type JobEvent } from "@/lib/jobs";
+import { fmtDate, type JobEvent } from "@/lib/jobs";
 import { EventChip } from "./StatusBadge";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
@@ -14,6 +15,7 @@ function when(e: JobEvent) {
 }
 
 export function EventsList({ events, empty = "Nothing coming up." }: { events: JobEvent[]; empty?: string }) {
+  const jobStore = useJobStore();
   if (!events.length)
     return (
       <div className="flex flex-col items-center gap-2 py-8 text-center text-sm text-muted-foreground">
@@ -40,7 +42,7 @@ export function EventsList({ events, empty = "Nothing coming up." }: { events: J
               </p>
             </div>
             {e.type === "followup" && (
-              <Button size="sm" variant="outline" onClick={() => { jobStore.update(e.app.id, { followUpDone: true }); toast.success("Follow-up marked as done"); }}>
+              <Button size="sm" variant="outline" onClick={async () => { if (await jobStore.update(e.app.id, { followUpDone: true })) toast.success("Follow-up marked as done"); }}>
                 <Check /> Done
               </Button>
             )}

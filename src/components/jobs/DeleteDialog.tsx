@@ -1,12 +1,14 @@
+import { useJobStore } from "@/lib/use-job-store";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { buttonVariants } from "@/components/ui/button";
-import { jobStore, type Application } from "@/lib/jobs";
+import { type Application } from "@/lib/jobs";
 import { toast } from "sonner";
 
 export function DeleteDialog({ app, onClose, onDeleted }: { app: Application | null; onClose: () => void; onDeleted?: () => void }) {
+  const jobStore = useJobStore();
   return (
     <AlertDialog open={!!app} onOpenChange={(o) => !o && onClose()}>
       <AlertDialogContent>
@@ -20,9 +22,9 @@ export function DeleteDialog({ app, onClose, onDeleted }: { app: Application | n
           <AlertDialogCancel>Cancel</AlertDialogCancel>
           <AlertDialogAction
             className={buttonVariants({ variant: "destructive" })}
-            onClick={() => {
+            onClick={async () => {
               if (!app) return;
-              jobStore.remove(app.id);
+              if (!await jobStore.remove(app.id)) return;
               toast.success("Application deleted");
               onClose();
               onDeleted?.();

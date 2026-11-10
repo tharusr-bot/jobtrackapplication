@@ -6,7 +6,7 @@ import { getMonthly, useApplications } from "@/lib/jobs";
 import { Send, MessagesSquare, Trophy, XCircle } from "lucide-react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
-export const Route = createFileRoute("/statistics")({
+export const Route = createFileRoute("/_authenticated/statistics")({
   head: () => ({
     meta: [
       { title: "Statistics – JobTrack" },

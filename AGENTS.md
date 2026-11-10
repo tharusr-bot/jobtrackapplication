@@ -30,4 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Architecture
-- Job application data lives in browser localStorage via `src/lib/jobs.ts` (useSyncExternalStore store); no backend or login — the user asked for a single-user local prototype.
+- Personal profiles and applications live in Cloud with owner-only RLS; account reads use an authenticated server function and React Query to prevent cross-account exposure.
+- All tracker pages live under the client-only authenticated layout; public auth and recovery pages stay outside the application shell so private content never flashes before login.
+- Legacy browser applications are imported only by an explicit profile action, never automatically assigned to an account on shared devices.
