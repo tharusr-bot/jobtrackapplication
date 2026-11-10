@@ -1,6 +1,9 @@
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
-import { Link, useRouterState } from "@tanstack/react-router";
-import { LayoutDashboard, Briefcase, BellRing, CalendarDays, BarChart3, Plus, Compass } from "lucide-react";
+import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
+import { LayoutDashboard, Briefcase, BellRing, CalendarDays, BarChart3, Plus, Compass, UserRound, LogOut } from "lucide-react";
+import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { accountOptions } from "@/lib/jobs";
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarInset, SidebarMenu,
   SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, useSidebar,
@@ -10,11 +13,12 @@ import { ApplicationForm } from "./ApplicationForm";
 import type { Application } from "@/lib/jobs";
 
 const NAV = [
-  { to: "/", label: "Dashboard", icon: LayoutDashboard },
+  { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/applications", label: "My Applications", icon: Briefcase },
   { to: "/events", label: "Upcoming Events", icon: BellRing },
   { to: "/calendar", label: "Calendar", icon: CalendarDays },
   { to: "/statistics", label: "Statistics", icon: BarChart3 },
+  { to: "/profile", label: "Personal Profile", icon: UserRound },
 ] as const;
 
 const FormCtx = createContext<{ openForm: (app?: Application) => void }>({ openForm: () => {} });
@@ -62,7 +66,7 @@ function AppSidebar({ onAdd }: { onAdd: () => void }) {
       </SidebarContent>
       <SidebarFooter>
         <p className="px-2 pb-1 text-[11px] text-sidebar-foreground/60 group-data-[collapsible=icon]:hidden">
-          Saved in this browser
+          Private account
         </p>
       </SidebarFooter>
     </Sidebar>
@@ -70,6 +74,15 @@ function AppSidebar({ onAdd }: { onAdd: () => void }) {
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
+  const navigate = useNavigate();
+  const client = useQueryClient();
+  const { data } = useSuspenseQuery(accountOptions);
+  async function signOut() {
+    await client.cancelQueries();
+    client.clear();
+    await supabase.auth.signOut();
+    await navigate({ to: '/auth', replace: true });
+  }
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Application | null>(null);
   const openForm = useCallback((app?: Application) => {
@@ -85,6 +98,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           <header className="sticky top-0 z-10 flex h-14 items-center gap-3 border-b bg-background/85 px-4 backdrop-blur md:px-6">
             <SidebarTrigger />
             <div className="flex-1" />
+            <Button variant="ghost" size="sm" asChild className="max-w-40 truncate"><Link to="/profile"><UserRound /><span className="hidden truncate sm:inline">{data.profile.display_name || 'My profile'}</span></Link></Button>
+            <Button variant="ghost" size="icon" aria-label="Log Out" title="Log Out" onClick={signOut}><LogOut /></Button>
             <Button size="sm" onClick={() => openForm()}>
               <Plus /> Add Application
             </Button>
