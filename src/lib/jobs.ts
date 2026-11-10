@@ -1,4 +1,5 @@
-import { useSyncExternalStore } from "react";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { loadAccount } from "./account.functions";
 import { format, parseISO, isBefore, startOfDay, differenceInCalendarDays } from "date-fns";
 
 export const STATUSES = ["Interested", "Applied", "Interview", "Rejected", "Offer Received"] as const;
@@ -33,74 +34,11 @@ export interface Application {
 export type ApplicationInput = Omit<Application, "id" | "createdAt" | "interview" | "followUpDone"> &
   Partial<Pick<Application, "interview" | "followUpDone">>;
 
-const KEY = "jobtrack.applications.v1";
-const EMPTY: Application[] = [];
-let cache: Application[] | null = null;
-const listeners = new Set<() => void>();
-
 export const emptyInterview = (): InterviewNotes => ({ time: "", preparation: "", questions: "", takeaways: "" });
-
-function read(): Application[] {
-  if (cache) return cache;
-  try {
-    const raw = window.localStorage.getItem(KEY);
-    const parsed = raw ? (JSON.parse(raw) as Application[]) : [];
-    cache = parsed.map((a) => ({ ...a, interview: { ...emptyInterview(), ...(a.interview ?? {}) } }));
-  } catch {
-    cache = [];
-  }
-  return cache;
-}
-
-function write(next: Application[]) {
-  cache = next;
-  window.localStorage.setItem(KEY, JSON.stringify(next));
-  listeners.forEach((l) => l());
-}
-
-function subscribe(l: () => void) {
-  listeners.add(l);
-  const onStorage = (e: StorageEvent) => {
-    if (e.key === KEY) {
-      cache = null;
-      l();
-    }
-  };
-  window.addEventListener("storage", onStorage);
-  return () => {
-    listeners.delete(l);
-    window.removeEventListener("storage", onStorage);
-  };
-}
-
+export const accountOptions = { queryKey: ['account'], queryFn: () => loadAccount(), staleTime: 30_000 };
 export function useApplications(): Application[] {
-  return useSyncExternalStore(subscribe, read, () => EMPTY);
+  return useSuspenseQuery(accountOptions).data.applications as unknown as Application[];
 }
-
-const uid = () =>
-  typeof crypto !== "undefined" && "randomUUID" in crypto
-    ? crypto.randomUUID()
-    : Math.random().toString(36).slice(2) + Date.now().toString(36);
-
-export const jobStore = {
-  add(input: ApplicationInput): Application {
-    const app: Application = {
-      ...input,
-      id: uid(),
-      createdAt: Date.now(),
-      followUpDone: input.followUpDone ?? false,
-      interview: input.interview ?? emptyInterview(),
-    };
-    write([app, ...read()]);
-    return app;
-  },
-  update(id: string, patch: Partial<Application>) {
-    write(read().map((a) => (a.id === id ? { ...a, ...patch } : a)));
-  },
-  remove(id: string) {
-    write(read().filter((a) => a.id !== id));
-  },
-};
 
 // ---------- helpers ----------
 export const todayISO = () => format(new Date(), "yyyy-MM-dd");

@@ -1,0 +1,4 @@
+- [ ] Add private login, signup, and password recovery.
+- [ ] Add personal profile editing and private cloud application storage.
+- [ ] Preserve browser applications with an explicit import action.
+- [ ] Verify login, profile saving, application saving, and sign-out.
