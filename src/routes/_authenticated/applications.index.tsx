@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/jobs/AppShell";
 import { ApplicationsTable } from "@/components/jobs/ApplicationsTable";
 import { useApplications } from "@/lib/jobs";
 
-export const Route = createFileRoute("/applications/")({
+export const Route = createFileRoute("/_authenticated/applications/")({
   head: () => ({
     meta: [
       { title: "My Applications – JobTrack" },

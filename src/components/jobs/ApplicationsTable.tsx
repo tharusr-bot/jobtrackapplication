@@ -1,3 +1,4 @@
+import { useJobStore } from "@/lib/use-job-store";
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowDownUp, ExternalLink, MoreHorizontal, Pencil, Search, Trash2, Eye, Briefcase, Plus } from "lucide-react";
@@ -9,7 +10,7 @@ import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
   DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { STATUSES, fmtDate, jobStore, nextImportantDate, EVENT_LABEL, type Application, type Status } from "@/lib/jobs";
+import { STATUSES, fmtDate, nextImportantDate, EVENT_LABEL, type Application, type Status } from "@/lib/jobs";
 import { StatusBadge } from "./StatusBadge";
 import { useApplicationForm } from "./AppShell";
 import { DeleteDialog } from "./DeleteDialog";
@@ -17,6 +18,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
 export function ApplicationsTable({ apps, limit }: { apps: Application[]; limit?: number }) {
+  const jobStore = useJobStore();
   const [q, setQ] = useState("");
   const [status, setStatus] = useState<"all" | Status>("all");
   const [sort, setSort] = useState<"desc" | "asc">("desc");
@@ -107,7 +109,7 @@ export function ApplicationsTable({ apps, limit }: { apps: Application[]; limit?
                             <DropdownMenuLabel>Set status</DropdownMenuLabel>
                             {STATUSES.map((s) => (
                               <DropdownMenuItem key={s} disabled={s === a.status}
-                                onSelect={() => { jobStore.update(a.id, { status: s }); toast.success(`Status set to ${s}`); }}>
+                                onSelect={async () => { if (await jobStore.update(a.id, { status: s })) toast.success(`Status set to ${s}`); }}>
                                 {s}
                               </DropdownMenuItem>
                             ))}

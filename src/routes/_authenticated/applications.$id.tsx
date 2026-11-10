@@ -1,3 +1,4 @@
+import { useJobStore } from "@/lib/use-job-store";
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Check, ExternalLink, FileText, Pencil, Trash2, Undo2 } from "lucide-react";
@@ -10,11 +11,11 @@ import { Panel } from "@/components/jobs/Panel";
 import { StatusBadge } from "@/components/jobs/StatusBadge";
 import { DeleteDialog } from "@/components/jobs/DeleteDialog";
 import { useApplicationForm } from "@/components/jobs/AppShell";
-import { STATUSES, fmtDate, jobStore, todayISO, useApplications, type Application, type InterviewNotes, type Status } from "@/lib/jobs";
+import { STATUSES, fmtDate, todayISO, useApplications, type Application, type InterviewNotes, type Status } from "@/lib/jobs";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/applications/$id")({
+export const Route = createFileRoute("/_authenticated/applications/$id")({
   head: () => ({
     meta: [
       { title: "Application details – JobTrack" },
@@ -57,6 +58,7 @@ function LinkRow({ label, url }: { label: string; url: string }) {
 }
 
 function DetailView({ app }: { app: Application }) {
+  const jobStore = useJobStore();
   const { openForm } = useApplicationForm();
   const navigate = useNavigate();
   const [del, setDel] = useState<Application | null>(null);
@@ -79,7 +81,7 @@ function DetailView({ app }: { app: Application }) {
           <p className="mt-1 text-muted-foreground">{app.company}{app.location ? ` · ${app.location}` : ""}</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Select value={app.status} onValueChange={(v) => { jobStore.update(app.id, { status: v as Status }); toast.success(`Status set to ${v}`); }}>
+          <Select value={app.status} onValueChange={async (v) => { if (await jobStore.update(app.id, { status: v as Status })) toast.success(`Status set to ${v}`); }}>
             <SelectTrigger className="w-44" aria-label="Update status"><SelectValue /></SelectTrigger>
             <SelectContent>{STATUSES.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent>
           </Select>
@@ -128,7 +130,7 @@ function DetailView({ app }: { app: Application }) {
             ))}
             <div className="mt-4 flex justify-end gap-2">
               {dirty && <Button variant="ghost" onClick={() => { setNotes(app.interview); setInterviewDate(app.interviewDate); }}>Discard</Button>}
-              <Button disabled={!dirty} onClick={() => { jobStore.update(app.id, { interview: notes, interviewDate }); toast.success("Interview notes saved"); }}>Save notes</Button>
+              <Button disabled={!dirty} onClick={async () => { if (await jobStore.update(app.id, { interview: notes, interviewDate })) toast.success("Interview notes saved"); }}>Save notes</Button>
             </div>
           </Panel>
         </div>
@@ -143,13 +145,13 @@ function DetailView({ app }: { app: Application }) {
             <div className="flex gap-2">
               <Input type="date" value={followUp} onChange={(e) => setFollowUp(e.target.value)} aria-label="Follow-up date" />
               <Button variant="outline" disabled={followUp === app.followUpDate}
-                onClick={() => { jobStore.update(app.id, { followUpDate: followUp, followUpDone: false }); toast.success(followUp ? "Follow-up date set" : "Follow-up removed"); }}>Set</Button>
+                onClick={async () => { if (await jobStore.update(app.id, { followUpDate: followUp, followUpDone: false })) toast.success(followUp ? "Follow-up date set" : "Follow-up removed"); }}>Set</Button>
             </div>
             {app.followUpDate && (
               app.followUpDone ? (
                 <Button variant="ghost" size="sm" className="mt-3" onClick={() => jobStore.update(app.id, { followUpDone: false })}><Undo2 /> Mark as not done</Button>
               ) : (
-                <Button size="sm" className="mt-3 w-full" onClick={() => { jobStore.update(app.id, { followUpDone: true }); toast.success("Follow-up marked as done"); }}><Check /> Mark follow-up completed</Button>
+                <Button size="sm" className="mt-3 w-full" onClick={async () => { if (await jobStore.update(app.id, { followUpDone: true })) toast.success("Follow-up marked as done"); }}><Check /> Mark follow-up completed</Button>
               )
             )}
           </Panel>

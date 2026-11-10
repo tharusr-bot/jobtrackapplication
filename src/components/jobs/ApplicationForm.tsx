@@ -1,3 +1,4 @@
+import { useJobStore } from "@/lib/use-job-store";
 import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -5,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { STATUSES, todayISO, jobStore, type Application, type ApplicationInput, type Status } from "@/lib/jobs";
+import { STATUSES, todayISO, type Application, type ApplicationInput, type Status } from "@/lib/jobs";
 import { toast } from "sonner";
 
 type FormState = Omit<ApplicationInput, "interview" | "followUpDone">;
@@ -36,6 +37,7 @@ export function ApplicationForm({
   onOpenChange: (o: boolean) => void;
   editing?: Application | null;
 }) {
+  const jobStore = useJobStore();
   const [form, setForm] = useState<FormState>(blank);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
 
@@ -50,7 +52,7 @@ export function ApplicationForm({
 
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => setForm((f) => ({ ...f, [k]: v }));
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const err: Partial<Record<keyof FormState, string>> = {};
     if (!form.company.trim()) err.company = "Please enter the company name.";
@@ -65,10 +67,10 @@ export function ApplicationForm({
     if (editing) {
       const patch: Partial<Application> = { ...clean };
       if (clean.followUpDate !== editing.followUpDate) patch.followUpDone = false;
-      jobStore.update(editing.id, patch);
+      if (!await jobStore.update(editing.id, patch)) return;
       toast.success("Application updated");
     } else {
-      jobStore.add(clean);
+      if (!await jobStore.add(clean)) return;
       toast.success(`Saved application to ${clean.company}`);
     }
     onOpenChange(false);
