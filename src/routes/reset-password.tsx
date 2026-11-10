@@ -17,8 +17,16 @@ function Reset() {
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   useEffect(() => {
-    const recovery = new URLSearchParams(window.location.hash.slice(1)).get('type') === 'recovery';
-    if (recovery) void supabase.auth.getUser().then(({ data }) => setValid(!!data.user));
+    const params = new URLSearchParams(window.location.hash.slice(1));
+    if (params.get('type') !== 'recovery') return;
+    const access_token = params.get('access_token');
+    const refresh_token = params.get('refresh_token');
+    if (!access_token || !refresh_token) return;
+    void supabase.auth.setSession({ access_token, refresh_token }).then(async ({ error }) => {
+      if (error) return;
+      const { data } = await supabase.auth.getUser();
+      setValid(!!data.user);
+    });
   }, []);
   async function submit(e: React.FormEvent) {
     e.preventDefault(); setError('');
