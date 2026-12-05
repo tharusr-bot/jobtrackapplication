@@ -4,3 +4,9 @@
 - [x] Verify login, profile saving, application saving, password reset, and sign-out.
 - [x] Verify one account cannot read or change another account's applications, document links, or interview notes.
 - [ ] Verify email delivery and social sign-in with the user's real account (requires the user to complete confirmation and provider sign-in).
+- [ ] Add secure profile-photo upload, replacement, removal, initials fallback, and owner-only storage.
+- [ ] Add optional per-user Gmail OAuth with encrypted server-side connection storage and disconnect controls.
+- [ ] Add manual AI recruitment-email sync, duplicate prevention, confidence review, automatic status updates, and activity history.
+- [ ] Add automation summary and recent-detection dashboard sections while preserving manual tracking.
+- [ ] Test photo privacy, account privacy, detection rules, and signed-in browser flows.
+- [ ] Verify a real Gmail connection and mailbox sync after the user completes Google consent.
