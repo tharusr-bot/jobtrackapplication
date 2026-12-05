@@ -17,19 +17,20 @@ export type Database = {
       applications: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           user_id: string
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           user_id?: string
         }
@@ -50,6 +51,7 @@ export type Database = {
           id: string
           location: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string
           display_name?: string
