@@ -5,8 +5,12 @@ import { EVENT_LABEL } from "@/lib/jobs";
 export const STATUS_STYLES: Record<Status, { badge: string; dot: string; fill: string }> = {
   Interested: { badge: "bg-status-interested/12 text-status-interested border-status-interested/25", dot: "bg-status-interested", fill: "var(--status-interested)" },
   Applied: { badge: "bg-status-applied/12 text-status-applied border-status-applied/25", dot: "bg-status-applied", fill: "var(--status-applied)" },
+  "Under Review": { badge: "bg-status-applied/12 text-status-applied border-status-applied/25", dot: "bg-status-applied", fill: "var(--status-applied)" },
   Interview: { badge: "bg-status-interview/15 text-status-interview border-status-interview/30", dot: "bg-status-interview", fill: "var(--status-interview)" },
+  Assessment: { badge: "bg-status-interview/15 text-status-interview border-status-interview/30", dot: "bg-status-interview", fill: "var(--status-interview)" },
+  Offer: { badge: "bg-status-offer/12 text-status-offer border-status-offer/25", dot: "bg-status-offer", fill: "var(--status-offer)" },
   Rejected: { badge: "bg-status-rejected/12 text-status-rejected border-status-rejected/25", dot: "bg-status-rejected", fill: "var(--status-rejected)" },
+  Withdrawn: { badge: "bg-status-interested/12 text-status-interested border-status-interested/25", dot: "bg-status-interested", fill: "var(--status-interested)" },
   "Offer Received": { badge: "bg-status-offer/12 text-status-offer border-status-offer/25", dot: "bg-status-offer", fill: "var(--status-offer)" },
 };
 

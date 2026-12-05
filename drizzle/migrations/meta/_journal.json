@@ -22,6 +22,13 @@
       "when": 1796498984778,
       "tag": "0002_profile_photo_storage_privacy",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796499356830,
+      "tag": "0003_gmail_automation_records",
+      "breakpoints": true
     }
   ]
 }

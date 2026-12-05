@@ -24,7 +24,7 @@ export function useJobStore() {
   }
   return {
     add: (input: ApplicationInput) => perform(async () => {
-      const app: Application = { ...input, id: crypto.randomUUID(), createdAt: Date.now(), followUpDone: input.followUpDone ?? false, interview: input.interview ?? emptyInterview() };
+      const app: Application = { ...input, id: crypto.randomUUID(), createdAt: Date.now(), followUpDone: input.followUpDone ?? false, interview: input.interview ?? emptyInterview(), source: input.source ?? 'manual' };
       const { error } = await supabase.from('applications').insert({ id: app.id, user_id: await owner(), data: app as unknown as NonNullable<Json> });
       if (error) throw error;
     }),

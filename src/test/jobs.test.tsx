@@ -9,8 +9,8 @@ const mk = (p: Partial<Application>): Application => ({
 
 describe("job stats", () => {
   it("counts totals, interviews, offers and pending", () => {
-    const s = getSummary([mk({ status: "Applied" }), mk({ status: "Interview" }), mk({ status: "Offer Received" }), mk({ status: "Rejected" })]);
-    expect(s).toEqual({ total: 4, interviews: 1, offers: 1, pending: 1 });
+    const s = getSummary([mk({ status: "Applied" }), mk({ status: "Interview" }), mk({ status: "Offer Received" }), mk({ status: "Rejected" }), mk({ status: "Under Review" }), mk({ status: "Offer" })]);
+    expect(s).toEqual({ total: 6, interviews: 1, offers: 2, pending: 1, underReview: 1, rejected: 1 });
   });
   it("hides completed follow-ups and flags overdue ones", () => {
     const ev = getEvents([mk({ followUpDate: "2000-01-01" }), mk({ followUpDate: "2000-01-01", followUpDone: true })]);

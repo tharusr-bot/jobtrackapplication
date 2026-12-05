@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
 import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
-import { LayoutDashboard, Briefcase, BellRing, CalendarDays, BarChart3, Plus, Compass, UserRound, LogOut } from "lucide-react";
+import { LayoutDashboard, Briefcase, BellRing, CalendarDays, BarChart3, Plus, Compass, UserRound, LogOut, Mail } from "lucide-react";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { accountOptions } from "@/lib/jobs";
@@ -18,6 +18,7 @@ const NAV = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/applications", label: "My Applications", icon: Briefcase },
   { to: "/events", label: "Upcoming Events", icon: BellRing },
+  { to: "/automation", label: "Email Automation", icon: Mail },
   { to: "/calendar", label: "Calendar", icon: CalendarDays },
   { to: "/statistics", label: "Statistics", icon: BarChart3 },
   { to: "/profile", label: "Personal Profile", icon: UserRound },

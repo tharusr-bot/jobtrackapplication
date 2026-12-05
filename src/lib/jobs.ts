@@ -2,7 +2,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { loadAccount } from "./account.functions";
 import { format, parseISO, isBefore, startOfDay, differenceInCalendarDays } from "date-fns";
 
-export const STATUSES = ["Interested", "Applied", "Interview", "Rejected", "Offer Received"] as const;
+export const STATUSES = ["Interested", "Applied", "Under Review", "Interview", "Assessment", "Offer", "Rejected", "Withdrawn", "Offer Received"] as const;
 export type Status = (typeof STATUSES)[number];
 
 export interface InterviewNotes {
@@ -29,6 +29,10 @@ export interface Application {
   notes: string;
   interview: InterviewNotes;
   createdAt: number;
+  source?: "manual" | "gmail";
+  gmailMessageIds?: string[];
+  gmailThreadIds?: string[];
+  detectedAt?: string;
 }
 
 export type ApplicationInput = Omit<Application, "id" | "createdAt" | "interview" | "followUpDone"> &
@@ -38,6 +42,9 @@ export const emptyInterview = (): InterviewNotes => ({ time: "", preparation: ""
 export const accountOptions = { queryKey: ['account'], queryFn: () => loadAccount(), staleTime: 30_000 };
 export function useApplications(): Application[] {
   return useSuspenseQuery(accountOptions).data.applications as unknown as Application[];
+}
+export function useAutomation() {
+  return useSuspenseQuery(accountOptions).data;
 }
 
 // ---------- helpers ----------
@@ -103,8 +110,10 @@ export function getSummary(apps: Application[]) {
   return {
     total: apps.length,
     interviews: apps.filter((a) => a.status === "Interview").length,
-    offers: apps.filter((a) => a.status === "Offer Received").length,
+    offers: apps.filter((a) => a.status === "Offer" || a.status === "Offer Received").length,
     pending: apps.filter((a) => a.status === "Applied" || a.status === "Interested").length,
+    underReview: apps.filter((a) => a.status === "Under Review").length,
+    rejected: apps.filter((a) => a.status === "Rejected").length,
   };
 }
 
@@ -116,7 +125,7 @@ export function getMonthly(apps: Application[]) {
     const row = map.get(key) ?? { month: key, applications: 0, interviews: 0, offers: 0, rejected: 0 };
     if (a.status !== "Interested") row.applications++;
     if (a.status === "Interview" || a.interviewDate) row.interviews++;
-    if (a.status === "Offer Received") row.offers++;
+    if (a.status === "Offer" || a.status === "Offer Received") row.offers++;
     if (a.status === "Rejected") row.rejected++;
     map.set(key, row);
   }

@@ -14,6 +14,43 @@ export type Database = {
   }
   public: {
     Tables: {
+      app_user_connections: {
+        Row: {
+          connection_key_ciphertext: string
+          connector_id: string
+          created_at: string
+          email_address: string
+          id: string
+          last_sync_at: string | null
+          reconnect_required: boolean
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          connection_key_ciphertext: string
+          connector_id: string
+          created_at?: string
+          email_address?: string
+          id?: string
+          last_sync_at?: string | null
+          reconnect_required?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          connection_key_ciphertext?: string
+          connector_id?: string
+          created_at?: string
+          email_address?: string
+          id?: string
+          last_sync_at?: string | null
+          reconnect_required?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       applications: {
         Row: {
           created_at: string
@@ -43,6 +80,101 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      automation_activities: {
+        Row: {
+          application_id: string | null
+          created_at: string
+          id: string
+          kind: string
+          message: string
+          metadata: NonNullable<Json>
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          application_id?: string | null
+          created_at?: string
+          id?: string
+          kind: string
+          message: string
+          metadata?: NonNullable<Json>
+          user_id: string
+        }
+        Update: {
+          application_id?: string | null
+          created_at?: string
+          id?: string
+          kind?: string
+          message?: string
+          metadata?: NonNullable<Json>
+          user_id?: string
+        }
+        Relationships: []
+      }
+      email_detections: {
+        Row: {
+          application_id: string | null
+          company: string
+          confidence: number
+          created_at: string
+          detected_status: string
+          extraction: NonNullable<Json>
+          gmail_message_id: string
+          gmail_thread_id: string
+          id: string
+          job_title: string
+          job_url: string
+          location: string
+          received_at: string | null
+          review_status: string
+          sender: string
+          subject: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          application_id?: string | null
+          company?: string
+          confidence?: number
+          created_at?: string
+          detected_status?: string
+          extraction?: NonNullable<Json>
+          gmail_message_id: string
+          gmail_thread_id?: string
+          id?: string
+          job_title?: string
+          job_url?: string
+          location?: string
+          received_at?: string | null
+          review_status?: string
+          sender?: string
+          subject?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          application_id?: string | null
+          company?: string
+          confidence?: number
+          created_at?: string
+          detected_status?: string
+          extraction?: NonNullable<Json>
+          gmail_message_id?: string
+          gmail_thread_id?: string
+          id?: string
+          job_title?: string
+          job_url?: string
+          location?: string
+          received_at?: string | null
+          review_status?: string
+          sender?: string
+          subject?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       profiles: {
         Row: {
