@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
 import { ApplicationForm } from "./ApplicationForm";
+import { UserAvatar } from "./UserAvatar";
 import type { Application } from "@/lib/jobs";
 
 const NAV = [
@@ -102,7 +103,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <header className="sticky top-0 z-10 flex h-14 items-center gap-3 border-b bg-background/85 px-4 backdrop-blur md:px-6">
             <SidebarTrigger />
             <div className="flex-1" />
-            <Button variant="ghost" size="sm" asChild className="max-w-40 truncate"><Link to="/profile"><UserRound /><span className="hidden truncate sm:inline">{data.profile.display_name || 'My profile'}</span></Link></Button>
+            <Button variant="ghost" size="sm" asChild className="max-w-48 gap-2 truncate"><Link to="/profile"><UserAvatar name={data.profile.display_name} path={data.profile.avatar_url} className="size-7 text-[10px]" /><span className="hidden truncate sm:inline">{data.profile.display_name || 'My profile'}</span></Link></Button>
             <Button variant="ghost" size="icon" aria-label="Log Out" title="Log Out" onClick={signOut}><LogOut /></Button>
             <Button size="sm" onClick={() => openForm()}>
               <Plus /> Add Application

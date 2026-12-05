@@ -25,13 +25,13 @@ export function useJobStore() {
   return {
     add: (input: ApplicationInput) => perform(async () => {
       const app: Application = { ...input, id: crypto.randomUUID(), createdAt: Date.now(), followUpDone: input.followUpDone ?? false, interview: input.interview ?? emptyInterview() };
-      const { error } = await supabase.from('applications').insert({ id: app.id, user_id: await owner(), data: app as unknown as Json });
+      const { error } = await supabase.from('applications').insert({ id: app.id, user_id: await owner(), data: app as unknown as NonNullable<Json> });
       if (error) throw error;
     }),
     update: (id: string, patch: Partial<Application>) => perform(async () => {
       const existing = apps.find(a => a.id === id);
       if (!existing) throw new Error('Application not found.');
-      const { error } = await supabase.from('applications').update({ data: { ...existing, ...patch, id } as unknown as Json }).eq('id', id).eq('user_id', await owner());
+      const { error } = await supabase.from('applications').update({ data: { ...existing, ...patch, id } as unknown as NonNullable<Json> }).eq('id', id).eq('user_id', await owner());
       if (error) throw error;
     }),
     remove: (id: string) => perform(async () => {

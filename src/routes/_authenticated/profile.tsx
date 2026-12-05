@@ -1,7 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
-import { UserRound, Download } from 'lucide-react';
+import { Download } from 'lucide-react';
+import { ProfilePhotoEditor } from '@/components/jobs/ProfilePhotoEditor';
 import { supabase } from '@/integrations/supabase/client';
 import type { Json } from '@/integrations/supabase/types';
 import { accountOptions, type Application } from '@/lib/jobs';
@@ -37,8 +38,10 @@ function Profile() {
   }
   async function importApps() {
     setBusy(true);
-    const rows = legacy.map(app => ({ id: crypto.randomUUID(), user_id: data.profile.id, data: { ...app, id: '' } as unknown as Json }));
-    rows.forEach(row => { row.data = { ...(row.data as object), id: row.id } as Json; });
+    const rows = legacy.map(app => {
+      const id = crypto.randomUUID();
+      return { id, user_id: data.profile.id, data: { ...app, id } as unknown as NonNullable<Json> };
+    });
     const { error } = await supabase.from('applications').insert(rows);
     if (error) toast.error(error.message);
     else { localStorage.removeItem('jobtrack.applications.v1'); setLegacy([]); await client.invalidateQueries({ queryKey: accountOptions.queryKey }); toast.success('Applications imported'); }
@@ -46,7 +49,7 @@ function Profile() {
   }
   return <><PageHeader title="Personal profile" />
     <div className="max-w-lg">
-      <div className="mb-6 grid size-16 place-items-center rounded-full bg-accent text-primary"><UserRound className="size-8" /></div>
+      <ProfilePhotoEditor userId={data.profile.id} name={data.profile.display_name} path={data.profile.avatar_url} />
       <form onSubmit={save} className="space-y-5"><div className="space-y-2"><Label htmlFor="profile-name">Display name</Label><Input id="profile-name" required maxLength={100} value={name} onChange={e => setName(e.target.value)} /></div><div className="space-y-2"><Label htmlFor="profile-location">Location</Label><Input id="profile-location" maxLength={200} value={location} onChange={e => setLocation(e.target.value)} /></div><Button disabled={busy}>Save Profile</Button></form>
       {legacy.length > 0 && <div className="mt-8 border-t pt-6"><h2 className="mb-2 font-semibold">Applications saved in this browser</h2><p className="mb-4 text-sm text-muted-foreground">Move these {legacy.length} applications into this account only if they belong to you.</p><Button variant="outline" disabled={busy} onClick={importApps}><Download /> Import My Applications</Button></div>}
     </div>
