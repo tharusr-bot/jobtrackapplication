@@ -59,7 +59,7 @@ export interface JobEvent {
 
 export const EVENT_LABEL: Record<EventType, string> = {
   deadline: "Deadline",
-  interview: "Interview",
+  interview: "Interview / Assessment",
   followup: "Follow-up",
 };
 
@@ -72,7 +72,7 @@ export function getEvents(apps: Application[]): JobEvent[] {
       const d = parseISO(date);
       out.push({ type, date, app, overdue: isBefore(d, today), daysAway: differenceInCalendarDays(d, today) });
     };
-    if (app.deadline && app.status === "Interested") push("deadline", app.deadline);
+    if (app.deadline && !["Rejected", "Withdrawn", "Offer", "Offer Received"].includes(app.status)) push("deadline", app.deadline);
     if (app.interviewDate) push("interview", app.interviewDate);
     if (app.followUpDate && !app.followUpDone) push("followup", app.followUpDate);
   }

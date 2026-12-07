@@ -38,7 +38,7 @@ function AppSidebar({ onAdd }: { onAdd: () => void }) {
           </div>
           <div className="leading-tight group-data-[collapsible=icon]:hidden">
             <p className="text-sm font-bold text-sidebar-primary">JobTrack</p>
-            <p className="text-[11px] text-sidebar-foreground/70">Job search · Finland</p>
+            <p className="text-[11px] text-sidebar-foreground/70">Job Application Manager</p>
           </div>
         </div>
       </SidebarHeader>

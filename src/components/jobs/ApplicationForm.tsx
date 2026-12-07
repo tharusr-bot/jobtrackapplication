@@ -97,7 +97,7 @@ export function ApplicationForm({
           <div className="grid gap-4 sm:grid-cols-2">
             {field("company", "Company name", { placeholder: "e.g. Supercell" }, true)}
             {field("title", "Job title", { placeholder: "e.g. Data Analyst" }, true)}
-            {field("location", "Job location", { placeholder: "e.g. Helsinki" })}
+            {field("location", "Job location", { placeholder: "e.g. London, UK · Toronto, Canada · Remote" })}
             <div className="space-y-1.5">
               <Label>Application status</Label>
               <Select value={form.status} onValueChange={(v) => set("status", v as Status)}>
@@ -110,7 +110,7 @@ export function ApplicationForm({
             {field("applicationDate", "Application date", { type: "date" }, true)}
             {field("deadline", "Application deadline", { type: "date" })}
             {field("followUpDate", "Follow-up date", { type: "date" })}
-            {field("interviewDate", "Interview date", { type: "date" })}
+            {field("interviewDate", "Interview / assessment date", { type: "date" })}
           </div>
           <div className="grid gap-4">
             {field("jobUrl", "Job advertisement URL", { type: "url", placeholder: "https://…" })}

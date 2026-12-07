@@ -28,7 +28,7 @@ function Dashboard() {
   const events = getEvents(apps).filter((e) => e.overdue ? e.type === "followup" : e.daysAway <= 30);
   return (
     <>
-      <PageHeader title="Dashboard" subtitle="Your job search in Finland at a glance." />
+      <PageHeader title="Dashboard" subtitle="Your job search at a glance." />
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
         <StatCard label="Total Applications" value={s.total} icon={<Briefcase className="size-4" />} tone="bg-primary/10 text-primary" />
         <StatCard label="Interviews" value={s.interviews} icon={<MessagesSquare className="size-4" />} tone="bg-status-interview/15 text-status-interview" />

@@ -18,3 +18,10 @@ describe("job stats", () => {
     expect(ev[0]?.overdue).toBe(true);
   });
 });
+
+describe("deadline events", () => {
+  it("shows deadlines for open applications but not closed ones", () => {
+    expect(getEvents([mk({ deadline: "2099-01-01", status: "Applied" })]).some(e => e.type === "deadline")).toBe(true);
+    expect(getEvents([mk({ deadline: "2099-01-01", status: "Rejected" })]).some(e => e.type === "deadline")).toBe(false);
+  });
+});
