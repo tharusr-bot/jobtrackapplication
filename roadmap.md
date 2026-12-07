@@ -5,9 +5,4 @@
 - [x] Verify one account cannot read or change another account's applications, document links, or interview notes.
 - [ ] Verify email delivery and social sign-in with the user's real account (requires the user to complete confirmation and provider sign-in).
 - [x] Add secure profile-photo upload, replacement, removal, initials fallback, and owner-only storage.
-- [x] Add per-user Gmail OAuth, encrypted server-side connection storage, disconnect controls, and an honest setup-required state.
-- [x] Add manual AI recruitment-email sync, duplicate prevention, confidence review, automatic status updates, and activity history.
-- [x] Add automation summary and recent-detection dashboard sections while preserving manual tracking.
-- [x] Test detection rules, status changes, duplicate prevention, dashboard totals, photo validation, routing, and the real AI classifier.
-- [ ] Configure the Google App User Connector client and verify a real Gmail connection and mailbox sync (the setup card was declined).
 - [ ] Verify live signed-in photo upload, replacement, removal, and cross-account storage access (the temporary test-account request was declined).

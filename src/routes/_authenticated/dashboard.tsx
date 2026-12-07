@@ -1,13 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Briefcase, MessagesSquare, Trophy, Hourglass, ScanSearch, CircleX, Mail } from "lucide-react";
+import { Briefcase, MessagesSquare, Trophy, Hourglass, ScanSearch, CircleX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/jobs/AppShell";
 import { Panel, StatCard } from "@/components/jobs/Panel";
 import { ApplicationsTable } from "@/components/jobs/ApplicationsTable";
 import { EventsList } from "@/components/jobs/EventsList";
 import { MonthlyChart, StatusBars } from "@/components/jobs/StatsCharts";
-import { AutomationActivity } from "@/components/jobs/AutomationActivity";
-import { getEvents, getSummary, useApplications, useAutomation } from "@/lib/jobs";
+import { getEvents, getSummary, useApplications } from "@/lib/jobs";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
@@ -25,15 +24,11 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 
 function Dashboard() {
   const apps = useApplications();
-  const { activities } = useAutomation();
   const s = getSummary(apps);
   const events = getEvents(apps).filter((e) => e.overdue ? e.type === "followup" : e.daysAway <= 30);
-  const recentlyDetected = apps.filter(app => app.source === 'gmail').sort((a, b) => (b.detectedAt ?? '').localeCompare(a.detectedAt ?? '')).slice(0, 5);
   return (
     <>
-      <PageHeader title="Dashboard" subtitle="Your job search in Finland at a glance.">
-        <Button variant="outline" asChild><Link to="/automation"><Mail /> Email Automation</Link></Button>
-      </PageHeader>
+      <PageHeader title="Dashboard" subtitle="Your job search in Finland at a glance." />
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
         <StatCard label="Total Applications" value={s.total} icon={<Briefcase className="size-4" />} tone="bg-primary/10 text-primary" />
         <StatCard label="Interviews" value={s.interviews} icon={<MessagesSquare className="size-4" />} tone="bg-status-interview/15 text-status-interview" />
@@ -51,13 +46,6 @@ function Dashboard() {
         <Panel title="Upcoming Events" action={<Button variant="link" size="sm" asChild><Link to="/events">See all</Link></Button>}>
           <EventsList events={events.slice(0, 6)} empty="No interviews, deadlines or follow-ups in the next 30 days." />
         </Panel>
-      </div>
-
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <Panel title="Recently Detected" action={<Button variant="link" size="sm" asChild><Link to="/automation">Sync Gmail</Link></Button>}>
-          {recentlyDetected.length ? <ApplicationsTable apps={recentlyDetected} limit={5} /> : <p className="py-10 text-center text-sm text-muted-foreground">No Gmail-detected applications yet. Manual tracking remains available.</p>}
-        </Panel>
-        <Panel title="Automation Activity"><AutomationActivity items={activities.slice(0, 8)} /></Panel>
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-3">

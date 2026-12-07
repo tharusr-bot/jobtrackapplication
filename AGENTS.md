@@ -33,4 +33,5 @@ use the editor.
 - Personal profiles and applications live in Cloud with owner-only RLS; account reads use an authenticated server function and React Query to prevent cross-account exposure.
 - All tracker pages live under the client-only authenticated layout; public auth and recovery pages stay outside the application shell so private content never flashes before login.
 - Legacy browser applications are imported only by an explicit profile action, never automatically assigned to an account on shared devices.
-- Gmail OAuth, AI classification, and sync mutations run only in server functions; connection handles are encrypted server-side, while detections and activity use owner-only RLS.
+
+- Email automation code was removed; unused automation tables may remain in the database but no app code reads them.

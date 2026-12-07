@@ -43,9 +43,6 @@ export const accountOptions = { queryKey: ['account'], queryFn: () => loadAccoun
 export function useApplications(): Application[] {
   return useSuspenseQuery(accountOptions).data.applications as unknown as Application[];
 }
-export function useAutomation() {
-  return useSuspenseQuery(accountOptions).data;
-}
 
 // ---------- helpers ----------
 export const todayISO = () => format(new Date(), "yyyy-MM-dd");
