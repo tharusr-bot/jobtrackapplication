@@ -12,14 +12,22 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as DemoRouteImport } from './routes/demo'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedCalendarRouteImport } from './routes/_authenticated/calendar'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedEventsRouteImport } from './routes/_authenticated/events'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedStatisticsRouteImport } from './routes/_authenticated/statistics'
+import { Route as DemoIndexRouteImport } from './routes/demo/index'
+import { Route as DemoCalendarRouteImport } from './routes/demo/calendar'
+import { Route as DemoDashboardRouteImport } from './routes/demo/dashboard'
+import { Route as DemoEventsRouteImport } from './routes/demo/events'
+import { Route as DemoStatisticsRouteImport } from './routes/demo/statistics'
 import { Route as AuthenticatedApplicationsIndexRouteImport } from './routes/_authenticated/applications.index'
 import { Route as AuthenticatedApplicationsIdRouteImport } from './routes/_authenticated/applications.$id'
+import { Route as DemoApplicationsIndexRouteImport } from './routes/demo/applications.index'
+import { Route as DemoApplicationsIdRouteImport } from './routes/demo/applications.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -33,6 +41,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -65,6 +78,31 @@ const AuthenticatedStatisticsRoute = AuthenticatedStatisticsRouteImport.update({
   path: '/statistics',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const DemoIndexRoute = DemoIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DemoRoute,
+} as any)
+const DemoCalendarRoute = DemoCalendarRouteImport.update({
+  id: '/calendar',
+  path: '/calendar',
+  getParentRoute: () => DemoRoute,
+} as any)
+const DemoDashboardRoute = DemoDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => DemoRoute,
+} as any)
+const DemoEventsRoute = DemoEventsRouteImport.update({
+  id: '/events',
+  path: '/events',
+  getParentRoute: () => DemoRoute,
+} as any)
+const DemoStatisticsRoute = DemoStatisticsRouteImport.update({
+  id: '/statistics',
+  path: '/statistics',
+  getParentRoute: () => DemoRoute,
+} as any)
 const AuthenticatedApplicationsIndexRoute =
   AuthenticatedApplicationsIndexRouteImport.update({
     id: '/applications/',
@@ -77,18 +115,36 @@ const AuthenticatedApplicationsIdRoute =
     path: '/applications/$id',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const DemoApplicationsIndexRoute = DemoApplicationsIndexRouteImport.update({
+  id: '/applications/',
+  path: '/applications/',
+  getParentRoute: () => DemoRoute,
+} as any)
+const DemoApplicationsIdRoute = DemoApplicationsIdRouteImport.update({
+  id: '/applications/$id',
+  path: '/applications/$id',
+  getParentRoute: () => DemoRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/demo': typeof DemoRouteWithChildren
   '/reset-password': typeof ResetPasswordRoute
   '/calendar': typeof AuthenticatedCalendarRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/events': typeof AuthenticatedEventsRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/statistics': typeof AuthenticatedStatisticsRoute
+  '/demo/calendar': typeof DemoCalendarRoute
+  '/demo/dashboard': typeof DemoDashboardRoute
+  '/demo/events': typeof DemoEventsRoute
+  '/demo/statistics': typeof DemoStatisticsRoute
+  '/demo/': typeof DemoIndexRoute
   '/applications/$id': typeof AuthenticatedApplicationsIdRoute
+  '/demo/applications/$id': typeof DemoApplicationsIdRoute
   '/applications/': typeof AuthenticatedApplicationsIndexRoute
+  '/demo/applications/': typeof DemoApplicationsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -99,36 +155,59 @@ export interface FileRoutesByTo {
   '/events': typeof AuthenticatedEventsRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/statistics': typeof AuthenticatedStatisticsRoute
+  '/demo/calendar': typeof DemoCalendarRoute
+  '/demo/dashboard': typeof DemoDashboardRoute
+  '/demo/events': typeof DemoEventsRoute
+  '/demo/statistics': typeof DemoStatisticsRoute
+  '/demo': typeof DemoIndexRoute
   '/applications/$id': typeof AuthenticatedApplicationsIdRoute
+  '/demo/applications/$id': typeof DemoApplicationsIdRoute
   '/applications': typeof AuthenticatedApplicationsIndexRoute
+  '/demo/applications': typeof DemoApplicationsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/demo': typeof DemoRouteWithChildren
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/calendar': typeof AuthenticatedCalendarRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/events': typeof AuthenticatedEventsRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/statistics': typeof AuthenticatedStatisticsRoute
+  '/demo/calendar': typeof DemoCalendarRoute
+  '/demo/dashboard': typeof DemoDashboardRoute
+  '/demo/events': typeof DemoEventsRoute
+  '/demo/statistics': typeof DemoStatisticsRoute
+  '/demo/': typeof DemoIndexRoute
   '/_authenticated/applications/$id': typeof AuthenticatedApplicationsIdRoute
+  '/demo/applications/$id': typeof DemoApplicationsIdRoute
   '/_authenticated/applications/': typeof AuthenticatedApplicationsIndexRoute
+  '/demo/applications/': typeof DemoApplicationsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/auth'
+    | '/demo'
     | '/reset-password'
     | '/calendar'
     | '/dashboard'
     | '/events'
     | '/profile'
     | '/statistics'
+    | '/demo/calendar'
+    | '/demo/dashboard'
+    | '/demo/events'
+    | '/demo/statistics'
+    | '/demo/'
     | '/applications/$id'
+    | '/demo/applications/$id'
     | '/applications/'
+    | '/demo/applications/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -139,27 +218,43 @@ export interface FileRouteTypes {
     | '/events'
     | '/profile'
     | '/statistics'
+    | '/demo/calendar'
+    | '/demo/dashboard'
+    | '/demo/events'
+    | '/demo/statistics'
+    | '/demo'
     | '/applications/$id'
+    | '/demo/applications/$id'
     | '/applications'
+    | '/demo/applications'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/demo'
     | '/reset-password'
     | '/_authenticated/calendar'
     | '/_authenticated/dashboard'
     | '/_authenticated/events'
     | '/_authenticated/profile'
     | '/_authenticated/statistics'
+    | '/demo/calendar'
+    | '/demo/dashboard'
+    | '/demo/events'
+    | '/demo/statistics'
+    | '/demo/'
     | '/_authenticated/applications/$id'
+    | '/demo/applications/$id'
     | '/_authenticated/applications/'
+    | '/demo/applications/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  DemoRoute: typeof DemoRouteWithChildren
   ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
@@ -184,6 +279,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -228,6 +330,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedStatisticsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/demo/': {
+      id: '/demo/'
+      path: '/'
+      fullPath: '/demo/'
+      preLoaderRoute: typeof DemoIndexRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/demo/calendar': {
+      id: '/demo/calendar'
+      path: '/calendar'
+      fullPath: '/demo/calendar'
+      preLoaderRoute: typeof DemoCalendarRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/demo/dashboard': {
+      id: '/demo/dashboard'
+      path: '/dashboard'
+      fullPath: '/demo/dashboard'
+      preLoaderRoute: typeof DemoDashboardRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/demo/events': {
+      id: '/demo/events'
+      path: '/events'
+      fullPath: '/demo/events'
+      preLoaderRoute: typeof DemoEventsRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/demo/statistics': {
+      id: '/demo/statistics'
+      path: '/statistics'
+      fullPath: '/demo/statistics'
+      preLoaderRoute: typeof DemoStatisticsRouteImport
+      parentRoute: typeof DemoRoute
+    }
     '/_authenticated/applications/': {
       id: '/_authenticated/applications/'
       path: '/applications'
@@ -241,6 +378,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/applications/$id'
       preLoaderRoute: typeof AuthenticatedApplicationsIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/demo/applications/': {
+      id: '/demo/applications/'
+      path: '/applications'
+      fullPath: '/demo/applications/'
+      preLoaderRoute: typeof DemoApplicationsIndexRouteImport
+      parentRoute: typeof DemoRoute
+    }
+    '/demo/applications/$id': {
+      id: '/demo/applications/$id'
+      path: '/applications/$id'
+      fullPath: '/demo/applications/$id'
+      preLoaderRoute: typeof DemoApplicationsIdRouteImport
+      parentRoute: typeof DemoRoute
     }
   }
 }
@@ -268,10 +419,33 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface DemoRouteChildren {
+  DemoCalendarRoute: typeof DemoCalendarRoute
+  DemoDashboardRoute: typeof DemoDashboardRoute
+  DemoEventsRoute: typeof DemoEventsRoute
+  DemoStatisticsRoute: typeof DemoStatisticsRoute
+  DemoIndexRoute: typeof DemoIndexRoute
+  DemoApplicationsIdRoute: typeof DemoApplicationsIdRoute
+  DemoApplicationsIndexRoute: typeof DemoApplicationsIndexRoute
+}
+
+const DemoRouteChildren: DemoRouteChildren = {
+  DemoCalendarRoute: DemoCalendarRoute,
+  DemoDashboardRoute: DemoDashboardRoute,
+  DemoEventsRoute: DemoEventsRoute,
+  DemoStatisticsRoute: DemoStatisticsRoute,
+  DemoIndexRoute: DemoIndexRoute,
+  DemoApplicationsIdRoute: DemoApplicationsIdRoute,
+  DemoApplicationsIndexRoute: DemoApplicationsIndexRoute,
+}
+
+const DemoRouteWithChildren = DemoRoute._addFileChildren(DemoRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  DemoRoute: DemoRouteWithChildren,
   ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport

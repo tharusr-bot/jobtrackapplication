@@ -1,9 +1,10 @@
+import { useDemo, useTrackerPath } from "@/lib/demo";
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
 import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
 import { LayoutDashboard, Briefcase, BellRing, CalendarDays, BarChart3, Plus, Compass, UserRound, LogOut } from "lucide-react";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { accountOptions } from "@/lib/jobs";
+import { useAccountOptions } from "@/lib/jobs";
 import { flushSync } from 'react-dom';
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarInset, SidebarMenu,
@@ -27,6 +28,8 @@ const FormCtx = createContext<{ openForm: (app?: Application) => void }>({ openF
 export const useApplicationForm = () => useContext(FormCtx);
 
 function AppSidebar({ onAdd }: { onAdd: () => void }) {
+  const demo = useDemo();
+  const trackerPath = useTrackerPath();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const { setOpenMobile } = useSidebar();
   return (
@@ -51,12 +54,13 @@ function AppSidebar({ onAdd }: { onAdd: () => void }) {
                 <Plus /> <span>Add Application</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
-            {NAV.map((n) => {
-              const active = path.startsWith(n.to);
+            {NAV.filter(n => !demo || n.to !== "/profile").map((n) => {
+              const to = n.to === "/profile" ? n.to : trackerPath(n.to);
+              const active = path.startsWith(to);
               return (
                 <SidebarMenuItem key={n.to}>
                   <SidebarMenuButton asChild isActive={active} tooltip={n.label}>
-                    <Link to={n.to} onClick={() => setOpenMobile(false)}>
+                    <Link to={to} onClick={() => setOpenMobile(false)}>
                       <n.icon /> <span>{n.label}</span>
                     </Link>
                   </SidebarMenuButton>
@@ -68,7 +72,7 @@ function AppSidebar({ onAdd }: { onAdd: () => void }) {
       </SidebarContent>
       <SidebarFooter>
         <p className="px-2 pb-1 text-[11px] text-sidebar-foreground/60 group-data-[collapsible=icon]:hidden">
-          Private account
+          {demo ? "Demo · This tab only" : "Private account"}
         </p>
       </SidebarFooter>
     </Sidebar>
@@ -78,10 +82,12 @@ function AppSidebar({ onAdd }: { onAdd: () => void }) {
 export function AppShell({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   const client = useQueryClient();
-  const { data } = useSuspenseQuery(accountOptions);
+  const demo = useDemo();
+  const { data } = useSuspenseQuery(useAccountOptions());
   const [signingOut, setSigningOut] = useState(false);
   async function signOut() {
     flushSync(() => setSigningOut(true));
+    if (demo) { await navigate({ to: "/auth", replace: true }); return; }
     await client.cancelQueries();
     client.clear();
     await supabase.auth.signOut();
@@ -99,12 +105,12 @@ export function AppShell({ children }: { children: ReactNode }) {
     <FormCtx.Provider value={{ openForm }}>
       <SidebarProvider>
         <AppSidebar onAdd={() => openForm()} />
-        <SidebarInset className="bg-background">
+        <SidebarInset className="min-w-0 bg-background">
           <header className="sticky top-0 z-10 flex h-14 items-center gap-3 border-b bg-background/85 px-4 backdrop-blur md:px-6">
             <SidebarTrigger />
             <div className="flex-1" />
-            <Button variant="ghost" size="sm" asChild className="max-w-48 gap-2 truncate"><Link to="/profile"><UserAvatar name={data.profile.display_name} path={data.profile.avatar_url} className="size-7 text-[10px]" /><span className="hidden truncate sm:inline">{data.profile.display_name || 'My profile'}</span></Link></Button>
-            <Button variant="ghost" size="icon" aria-label="Log Out" title="Log Out" onClick={signOut}><LogOut /></Button>
+            {demo ? <><span className="text-xs font-semibold text-muted-foreground">Demo · This tab only</span><Button variant="outline" size="sm" asChild><Link to="/auth">Log In</Link></Button></> : <Button variant="ghost" size="sm" asChild className="max-w-48 gap-2 truncate"><Link to="/profile"><UserAvatar name={data.profile.display_name} path={data.profile.avatar_url} className="size-7 text-[10px]" /><span className="hidden truncate sm:inline">{data.profile.display_name || 'My profile'}</span></Link></Button>}
+            <Button variant="ghost" size="icon" aria-label={demo ? "Exit demo" : "Log Out"} title={demo ? "Exit demo" : "Log Out"} onClick={signOut}><LogOut /></Button>
             <Button size="sm" onClick={() => openForm()}>
               <Plus /> Add Application
             </Button>

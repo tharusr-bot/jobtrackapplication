@@ -1,7 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageHeader } from "@/components/jobs/AppShell";
-import { ApplicationsTable } from "@/components/jobs/ApplicationsTable";
-import { useApplications } from "@/lib/jobs";
+import { ApplicationsPage } from "@/components/jobs/pages/applications.index";
 
 export const Route = createFileRoute("/_authenticated/applications/")({
   head: () => ({
@@ -14,13 +12,5 @@ export const Route = createFileRoute("/_authenticated/applications/")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: () => {
-    const apps = useApplications();
-    return (
-      <>
-        <PageHeader title="My Applications" subtitle={`${apps.length} saved application${apps.length === 1 ? "" : "s"}. Click a row to see details.`} />
-        <ApplicationsTable apps={apps} />
-      </>
-    );
-  },
+  component: ApplicationsPage,
 });

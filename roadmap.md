@@ -6,3 +6,6 @@
 - [ ] Verify email delivery and social sign-in with the user's real account (requires the user to complete confirmation and provider sign-in).
 - [x] Add secure profile-photo upload, replacement, removal, initials fallback, and owner-only storage.
 - [ ] Verify live signed-in photo upload, replacement, removal, and cross-account storage access (the temporary test-account request was declined).
+
+- [ ] Add optional demo entry, varied sample applications, and isolated add/edit/status/delete operations.
+- [ ] Verify demo navigation, persistence, statistics, and separation from protected accounts.

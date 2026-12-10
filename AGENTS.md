@@ -35,3 +35,5 @@ use the editor.
 - Legacy browser applications are imported only by an explicit profile action, never automatically assigned to an account on shared devices.
 
 - Email automation code was removed; unused automation tables may remain in the database but no app code reads them.
+
+- Public demo routes reuse tracker screens with a separate React context and query key; demo mutations only write tab-scoped session storage, never Cloud, to keep account security unchanged.

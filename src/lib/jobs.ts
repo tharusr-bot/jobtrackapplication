@@ -1,3 +1,4 @@
+import { demoAccountOptions, useDemo } from "./demo";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { loadAccount } from "./account.functions";
 import { format, parseISO, isBefore, startOfDay, differenceInCalendarDays } from "date-fns";
@@ -39,9 +40,19 @@ export type ApplicationInput = Omit<Application, "id" | "createdAt" | "interview
   Partial<Pick<Application, "interview" | "followUpDone">>;
 
 export const emptyInterview = (): InterviewNotes => ({ time: "", preparation: "", questions: "", takeaways: "" });
-export const accountOptions = { queryKey: ['account'], queryFn: () => loadAccount(), staleTime: 30_000 };
+export const accountOptions = { queryKey: ['account'], queryFn: async () => {
+  const account = await loadAccount();
+  return { ...account, applications: account.applications as unknown as Application[] };
+}, staleTime: 30_000 };
+export function useAccountOptions(): {
+  queryKey: readonly string[];
+  queryFn: () => Promise<Awaited<ReturnType<typeof demoAccountOptions.queryFn>>>;
+  staleTime: number;
+} {
+  return useDemo() ? demoAccountOptions : accountOptions;
+}
 export function useApplications(): Application[] {
-  return useSuspenseQuery(accountOptions).data.applications as unknown as Application[];
+  return useSuspenseQuery(useAccountOptions()).data.applications as unknown as Application[];
 }
 
 // ---------- helpers ----------

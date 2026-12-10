@@ -1,3 +1,4 @@
+import { useTrackerPath } from "@/lib/demo";
 import { useJobStore } from "@/lib/use-job-store";
 import { Link } from "@tanstack/react-router";
 import { Check, CalendarClock } from "lucide-react";
@@ -15,6 +16,7 @@ function when(e: JobEvent) {
 }
 
 export function EventsList({ events, empty = "Nothing coming up." }: { events: JobEvent[]; empty?: string }) {
+  const trackerPath = useTrackerPath();
   const jobStore = useJobStore();
   if (!events.length)
     return (
@@ -33,7 +35,7 @@ export function EventsList({ events, empty = "Nothing coming up." }: { events: J
                 <EventChip type={e.type} />
                 <span className={cn("text-xs font-semibold", urgent ? "text-destructive" : "text-muted-foreground")}>{when(e)}</span>
               </div>
-              <Link to="/applications/$id" params={{ id: e.app.id }} className="block truncate text-sm font-semibold hover:underline">
+              <Link to={trackerPath("/applications/$id")} params={{ id: e.app.id }} className="block truncate text-sm font-semibold hover:underline">
                 {e.app.title} · {e.app.company}
               </Link>
               <p className="text-xs text-muted-foreground">

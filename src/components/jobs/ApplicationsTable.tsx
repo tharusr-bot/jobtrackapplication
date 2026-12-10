@@ -1,3 +1,4 @@
+import { useTrackerPath } from "@/lib/demo";
 import { useJobStore } from "@/lib/use-job-store";
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
@@ -18,6 +19,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
 export function ApplicationsTable({ apps, limit }: { apps: Application[]; limit?: number }) {
+  const trackerPath = useTrackerPath();
   const jobStore = useJobStore();
   const [q, setQ] = useState("");
   const [status, setStatus] = useState<"all" | Status>("all");
@@ -36,9 +38,9 @@ export function ApplicationsTable({ apps, limit }: { apps: Application[]; limit?
   }, [apps, q, status, sort, limit]);
 
   return (
-    <div className="rounded-xl border bg-card">
+    <div className="min-w-0 rounded-xl border bg-card">
       <div className="flex flex-col gap-3 border-b p-4 sm:flex-row sm:items-center">
-        <div className="relative flex-1">
+        <div className="relative min-w-0 flex-1">
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input placeholder="Search company or job title…" value={q} onChange={(e) => setQ(e.target.value)} className="pl-9" />
         </div>
@@ -80,7 +82,7 @@ export function ApplicationsTable({ apps, limit }: { apps: Application[]; limit?
             {rows.map((a) => {
               const next = nextImportantDate(a);
               return (
-                <TableRow key={a.id} className="cursor-pointer" onClick={() => navigate({ to: "/applications/$id", params: { id: a.id } })}>
+                <TableRow key={a.id} className="cursor-pointer" onClick={() => navigate({ to: trackerPath("/applications/$id"), params: { id: a.id } })}>
                   <TableCell className="pl-4 font-semibold">{a.company}</TableCell>
                   <TableCell>{a.title}</TableCell>
                   <TableCell className="hidden text-muted-foreground md:table-cell">{a.location || "—"}</TableCell>
@@ -100,7 +102,7 @@ export function ApplicationsTable({ apps, limit }: { apps: Application[]; limit?
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
                         <DropdownMenuItem asChild>
-                          <Link to="/applications/$id" params={{ id: a.id }}><Eye /> View details</Link>
+                          <Link to={trackerPath("/applications/$id")} params={{ id: a.id }}><Eye /> View details</Link>
                         </DropdownMenuItem>
                         <DropdownMenuItem onSelect={() => openForm(a)}><Pencil /> Edit</DropdownMenuItem>
                         <DropdownMenuSub>
@@ -135,7 +137,7 @@ export function ApplicationsTable({ apps, limit }: { apps: Application[]; limit?
       )}
       {limit && apps.length > limit && (
         <div className="border-t p-3 text-center">
-          <Button variant="link" asChild><Link to="/applications">View all {apps.length} applications</Link></Button>
+          <Button variant="link" asChild><Link to={trackerPath("/applications")}>View all {apps.length} applications</Link></Button>
         </div>
       )}
       <DeleteDialog app={toDelete} onClose={() => setToDelete(null)} />

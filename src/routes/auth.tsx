@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { Compass, Mail, LockKeyhole } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -76,6 +76,7 @@ function Auth() {
         {message && <p role="status" className="text-sm text-primary">{message}</p>}
         <Button type="submit" className="w-full" disabled={busy}>{busy ? 'Please wait…' : mode === 'signup' ? 'Create Account' : mode === 'forgot' ? 'Send Reset Link' : 'Log In'}</Button>
       </form>
+      <Button variant="outline" className="mt-4 w-full" disabled={busy} asChild><Link to="/demo/dashboard">Explore Demo</Link></Button>
       <Button className="mt-2 w-full" variant="link" onClick={() => switchMode(mode === 'forgot' ? 'login' : 'forgot')}>{mode === 'forgot' ? 'Back to Log In' : 'Forgot Password?'}</Button>
       {mode !== 'forgot' && <div className="mt-4 space-y-3 border-t pt-5">
         <Button variant="outline" className="google-auth-button w-full gap-2.5" disabled={busy} onClick={() => social('google')}>
